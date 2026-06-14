@@ -1,0 +1,16 @@
+# Build outputs
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userprefs
+
+# Runtime-generated data files (auto-created by JsonDataStore on first run)
+PharmacyApp/Data/medicines.json
+PharmacyApp/Data/sales.json
+
+# dotnet secrets
+**/secrets.json
