@@ -1,0 +1,65 @@
+[
+  {
+    "Id": 1,
+    "FullName": "Amoxicillin 500mg",
+    "Notes": "Antibiotic. Store below 25\u00B0C.",
+    "ExpiryDate": "2026-07-04T12:00:58.6316782Z",
+    "Quantity": 8,
+    "Price": 12.50,
+    "Brand": "Cipla"
+  },
+  {
+    "Id": 2,
+    "FullName": "Paracetamol 650mg",
+    "Notes": "Analgesic and antipyretic.",
+    "ExpiryDate": "2026-12-11T12:00:58.6327828Z",
+    "Quantity": 150,
+    "Price": 4.99,
+    "Brand": "GSK"
+  },
+  {
+    "Id": 3,
+    "FullName": "Metformin 500mg",
+    "Notes": "Type 2 Diabetes management.",
+    "ExpiryDate": "2026-07-09T12:00:58.632791Z",
+    "Quantity": 60,
+    "Price": 8.75,
+    "Brand": "Sun Pharma"
+  },
+  {
+    "Id": 4,
+    "FullName": "Atorvastatin 10mg",
+    "Notes": "Cholesterol control.",
+    "ExpiryDate": "2027-04-10T12:00:58.6327917Z",
+    "Quantity": 5,
+    "Price": 22.00,
+    "Brand": "Pfizer"
+  },
+  {
+    "Id": 5,
+    "FullName": "Cetirizine 10mg",
+    "Notes": "Antihistamine for allergies.",
+    "ExpiryDate": "2026-09-12T12:00:58.6327959Z",
+    "Quantity": 200,
+    "Price": 3.50,
+    "Brand": "Mankind"
+  },
+  {
+    "Id": 6,
+    "FullName": "Omeprazole 20mg",
+    "Notes": "Proton pump inhibitor.",
+    "ExpiryDate": "2026-06-29T12:00:58.6327989Z",
+    "Quantity": 45,
+    "Price": 11.25,
+    "Brand": "AstraZeneca"
+  },
+  {
+    "Id": 7,
+    "FullName": "Azithromycin 250mg",
+    "Notes": "Macrolide antibiotic.",
+    "ExpiryDate": "2027-02-09T12:00:58.6327996Z",
+    "Quantity": 7,
+    "Price": 18.00,
+    "Brand": "Cipla"
+  }
+]
