@@ -1,0 +1,95 @@
+<div class="page-container">
+
+  <!-- Stats -->
+  <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-label">Total Sales</div>
+        <div class="stat-value">{{ dataSource.data.length }}</div>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-label">Total Revenue</div>
+        <div class="stat-value green">₹{{ totalRevenue | number:'1.2-2' }}</div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <h2 class="section-title">Sale Records</h2>
+    <span class="spacer"></span>
+    <button mat-flat-button color="primary" (click)="openSaleDialog()">
+      <mat-icon>add</mat-icon>
+      Record Sale
+    </button>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-wrap"><mat-spinner diameter="40"/></div>
+  }
+
+  @if (!loading()) {
+    <div class="table-wrap mat-elevation-z1">
+      <table mat-table [dataSource]="dataSource" matSort>
+
+        <ng-container matColumnDef="index">
+          <th mat-header-cell *matHeaderCellDef>#</th>
+          <td mat-cell *matCellDef="let r; let i = index">
+            <span class="mono muted">{{ i + 1 }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="medicineName">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Medicine</th>
+          <td mat-cell *matCellDef="let r"><strong>{{ r.medicineName }}</strong></td>
+        </ng-container>
+
+        <ng-container matColumnDef="customerName">
+          <th mat-header-cell *matHeaderCellDef>Customer</th>
+          <td mat-cell *matCellDef="let r" class="muted">{{ r.customerName || '—' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="quantitySold">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Qty Sold</th>
+          <td mat-cell *matCellDef="let r"><span class="mono">{{ r.quantitySold }}</span></td>
+        </ng-container>
+
+        <ng-container matColumnDef="priceAtSale">
+          <th mat-header-cell *matHeaderCellDef>Price / Unit</th>
+          <td mat-cell *matCellDef="let r"><span class="mono">₹{{ r.priceAtSale | number:'1.2-2' }}</span></td>
+        </ng-container>
+
+        <ng-container matColumnDef="totalAmount">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Total</th>
+          <td mat-cell *matCellDef="let r">
+            <span class="mono total">₹{{ r.totalAmount | number:'1.2-2' }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="saleDate">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Date</th>
+          <td mat-cell *matCellDef="let r">
+            <span class="mono muted">{{ r.saleDate | date:'dd MMM yyyy' }}</span>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr mat-row *matRowDef="let row; columns: columns;"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell empty-cell" [attr.colspan]="columns.length">
+            <div class="empty-state">
+              <mat-icon>receipt_long</mat-icon>
+              <p>No sales recorded yet.</p>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <mat-paginator [pageSizeOptions]="[10, 25, 50]" showFirstLastButtons/>
+    </div>
+  }
+
+</div>

@@ -1,0 +1,90 @@
+// Angular Material azure-blue theme is loaded via angular.json styles array
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', Roboto, system-ui, sans-serif;
+  font-size: 14px;
+  background: #F5F6FA;
+  color: #1A1D2E;
+}
+
+:root {
+  --bg: #F5F6FA;
+  --surface: #FFFFFF;
+  --border: #E2E5EF;
+  --text: #1A1D2E;
+  --muted: #6B7280;
+  --accent: #2563EB;
+  --accent-light: #EFF6FF;
+  --red-bg: #FEE2E2;
+  --red-text: #991B1B;
+  --red-border: #FECACA;
+  --yellow-bg: #FEF9C3;
+  --yellow-text: #854D0E;
+  --yellow-border: #FDE68A;
+  --green-bg: #DCFCE7;
+  --green-text: #166534;
+}
+
+// Row highlighting for medicine table
+tr.expiry-warn td { background: var(--red-bg) !important; }
+tr.stock-warn  td { background: var(--yellow-bg) !important; }
+
+// Status badges
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge-red    { background: var(--red-bg);    color: var(--red-text);    border: 1px solid var(--red-border); }
+.badge-yellow { background: var(--yellow-bg); color: var(--yellow-text); border: 1px solid var(--yellow-border); }
+.badge-green  { background: var(--green-bg);  color: var(--green-text);  border: 1px solid #BBF7D0; }
+
+// Mono numbers
+.mono { font-family: 'JetBrains Mono', 'Roboto Mono', monospace; font-size: 12px; }
+
+// Page padding
+.page-container {
+  padding: 28px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+// Stats grid
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+// Dialog form helpers
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+  min-width: min(480px, 90vw);
+}
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.full-width { width: 100%; }
+
+// Material table overrides
+.mat-mdc-table { font-family: 'Inter', system-ui, sans-serif !important; }
+.mat-mdc-header-cell {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted) !important;
+}
